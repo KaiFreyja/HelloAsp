@@ -1,0 +1,30 @@
+﻿@model IEnumerable<MyASPMVC.Models.Customer>
+@{
+    ViewData["Title"] = "Vue Page";
+}
+<div id="app">
+    <h1>{{ message }}</h1>
+    <button @@click="fuckAsp">Fuck ASP</button>
+    <button @@click="sayHello">Click Me</button>
+</div>
+
+<script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+<script>
+    const { createApp } = Vue
+
+    createApp({
+        data() {
+            return {
+                message: "Hello from Vue!"
+            }
+        },
+        methods: {
+            sayHello() {
+                alert(this.message);
+            },
+            fuckAsp() {
+                this.message = "Fuck Asp";
+            }
+        }
+    }).mount('#app')
+</script>

@@ -1,0 +1,60 @@
+﻿@model IEnumerable<MyASPMVC.Models.Customer>
+@{
+    ViewData["Title"] = "Vue3 Page";
+}
+<div id="app">
+    <h1>{{ message }}</h1>
+    <button @@click="fuckAsp">Fuck ASP</button>
+    <button @@click="sayHello">Click Me</button>
+    <button @@click="getRole">Get Role</button>
+    <button @@click="backHome">Back Home</button>
+    <div v-if ="roles">
+        <div v-for="(role,index) in roles"> {{ role.rid + " " + role.name + " " + role.description }}</div>
+    </div>
+</div>
+
+<script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+<script>
+    const { createApp ,ref} = Vue
+
+    createApp({
+        setup() { 
+            const message = ref("Hello from Vue!");
+            const roles = ref([]);
+            
+            function sayHello() { 
+                alert(message.value);
+            }
+
+            function fuckAsp() { 
+                message.value = "Fuck ASP";
+            }
+
+            
+            function getRole() {
+                fetch('api/RoleApi')
+                    .then(response => response.json())
+                    .then(data => {
+                        console.log(data);
+                        roles.value = data;
+                    })
+                    .catch(error => console.error(error));
+            }
+
+            function backHome() { 
+                console.log("back home");
+                window.location.href = "Home";
+            }
+
+            return {
+                message,
+                roles,
+
+                sayHello,
+                fuckAsp,
+                getRole,
+                backHome,
+            }
+        }
+    }).mount('#app')
+</script>

@@ -1,0 +1,28 @@
+﻿@model IEnumerable<MyASPMVC.Models.Product>
+@{
+    ViewData["Title"] = "Home Page";
+}
+<h2>Product List</h2>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Name</th>
+            <th>price</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model != null)
+        {
+            foreach (var customer in Model)
+            {
+                <tr>
+                    <td>@customer.product_id</td>
+                    <td>@customer.name</td>
+                    <td>@customer.price</td>
+                </tr>
+            }
+        }
+    </tbody>
+</table>

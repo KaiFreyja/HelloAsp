@@ -1,0 +1,31 @@
+﻿@model IEnumerable<MyASPMVC.Models.Order>
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+<h2>Order List</h2>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>customer_id</th>
+            <th>order_date</th>
+            <th>amount</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model != null)
+        {
+            foreach (var order in Model)
+            {
+                <tr>
+                    <td>@order.order_id</td>
+                    <td>@order.customer_id</td>
+                    <td>@order.order_date</td>
+                    <td>@order.amount</td>
+                </tr>
+            }
+        }
+    </tbody>
+</table>

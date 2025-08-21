@@ -1,0 +1,32 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Welcome</h1>
+    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+
+    <div>
+        <!-- 使用 Tag Helper -->
+        <a asp-controller="Customer" asp-action="Index" class="btn btn-primary">前往客戶列表</a>
+        <a asp-controller="Product" asp-action="Index" class="btn btn-success">前往產品頁面</a>
+        <a asp-controller="Order" asp-action="Index" class="btn btn-success">前往訂單頁面</a>
+        <a asp-controller="Vue" asp-action="Index" class="btn btn-success">前往Vue</a>
+        <a asp-controller="Vue3" asp-action="Index" class="btn btn-success">前往Vue3</a>
+        <a asp-controller="VueRouter" asp-action="Index" class="btn btn-success">前往Vue Router</a>
+        <a asp-controller="TestIframe" asp-action="Index" class="btn btn-success">前往TestIframe</a>
+        <button id="btnExport">匯出 SQLite</button>
+    </div>
+
+</div>
+
+<script>
+    document.getElementById("btnExport").addEventListener('click', function () { 
+        fetch('api/UnitTest/AA')
+            .then(response => response.json())
+            .then(data => {
+                console.log(data);
+            })
+            .catch(error => console.error(error));
+    });
+</script>
